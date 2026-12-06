@@ -206,7 +206,7 @@ def move():
 
     update()
 
-    # Check whether Pacman has collided with a ghost.
+
     for point, course in ghosts:
         if abs(pacman - point) < 20:
             state['lives'] -= 1
@@ -217,7 +217,9 @@ def move():
 
             ontimer(move, 100)
             return
-
+# [RT]: the 'for' line goes through each ghost 
+#if the ghost touches pacman then it decreases a life by one unit and then updates and redraws the lives remaining 
+# 'if state['lives'] line checks if the lives are greater than 0 meaning if there are any lives still remaining, and resets the game
     ontimer(move, 100)
 
 
