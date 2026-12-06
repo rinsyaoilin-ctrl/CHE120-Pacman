@@ -15,7 +15,7 @@ from freegames import floor, vector
 from PIL import Image
 
 import os
-os.chdir(r"C:\Users\brayd\Downloads\Waterloo Stuff\python game")
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 img = Image.open("goose.png")
 img = img.resize((32, 32), Image.Resampling.NEAREST)
 img.save("goose_small.gif")
