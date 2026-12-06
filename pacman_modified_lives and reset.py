@@ -18,7 +18,7 @@ from freegames import floor, vector
 state = {'score': 0, 'lives': 3}  #[RT] Stores the score and remaining lives
 path = Turtle(visible=False)
 writer = Turtle(visible=False)
-lives_writer = Turtle(visible=False)  #displays lives
+lives_writer = Turtle(visible=False)  #[RT]displays lives
 aim = vector(5, 0)
 pacman = vector(-40, -80)
 ghosts = [
@@ -119,12 +119,17 @@ def world():
 
 
 def draw_lives():
-    """Display remaining lives."""
+    
     lives_writer.clear()
     lives_writer.color('white')
     lives_writer.up()
     lives_writer.goto(-190, 195)
     lives_writer.write('Lives: ' + str(state['lives']))
+#[RT]: this function draws the lives on the top left of the screen
+# .clear() clears the old text for lives
+# .up lifts the pen up 
+# .goto moves to the position in the brackets
+# .write displays the number of current lives you have along with the word lives
 
 
 def reset():
