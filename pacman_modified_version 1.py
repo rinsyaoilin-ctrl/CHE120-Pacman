@@ -16,12 +16,16 @@ from PIL import Image
 
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-img = Image.open("goose.png")
-img = img.resize((32, 32), Image.Resampling.NEAREST)
-img.save("goose_small.gif")
+# Convert both goose sprites into GIFs for Turtle animation
+for i, filename in enumerate(("goose.png", "goose2.png"), start=1):
+    img = Image.open(filename)
+    img = img.resize((32, 32), Image.Resampling.NEAREST)
+    img.save(f"goose{i}.gif")
 
-screen=Screen()
-screen.register_shape("goose_small.gif")
+# Register both goose animation frames with Turtle
+screen = Screen()
+screen.register_shape("goose1.gif")
+screen.register_shape("goose2.gif")
 
 
 
@@ -147,9 +151,20 @@ def reset():
     writer.write(state['score'])
     move()
     
-    
+# Controls the goose animation frames
+frame = 1
+# Counts game updates to control flap speed
+flap_counter = 0
+
 def move():
     """Move pacman and all ghosts."""
+    global frame, flap_counter
+    flap_counter += 1
+    # Switch between wings-up and wings-down every 600 ms
+    if flap_counter >= 6:
+        frame = 3 - frame
+        flap_counter = 0
+        
     writer.undo()
     writer.write(state['score'])
 
@@ -187,7 +202,8 @@ def move():
 
         up()
         goto(point.x + 10, point.y + 10)
-        shape("goose_small.gif")
+          # Display the current goose animation frame
+        shape("goose1.gif" if frame == 1 else "goose2.gif")
         stamp()
 
     update()
