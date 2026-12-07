@@ -31,7 +31,7 @@ img.save("student1.gif")
 screen = Screen()
 screen.register_shape("goose1.gif")
 screen.register_shape("goose2.gif")
-scree.register_shape("student1.gif")
+screen.register_shape("student1.gif")
 
 
 
