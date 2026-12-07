@@ -22,10 +22,16 @@ for i, filename in enumerate(("goose.png", "goose2.png"), start=1):
     img = img.resize((32, 32), Image.Resampling.NEAREST)
     img.save(f"goose{i}.gif")
 
-# Register both goose animation frames with Turtle
+# adds in sprite for pacman
+img = Image.open("student1.png")
+img = img.resize((42, 42), Image.Resampling.NEAREST)
+img.save("student1.gif")
+
+# Register both goose animation frames and student sprite with Turtle
 screen = Screen()
 screen.register_shape("goose1.gif")
 screen.register_shape("goose2.gif")
+scree.register_shape("student1.gif")
 
 
 
@@ -184,7 +190,8 @@ def move():
 
     up()
     goto(pacman.x + 10, pacman.y + 10)
-    dot(20, 'yellow')
+    shape("student1.gif")
+    stamp()
 
     for point, course in ghosts:
         if valid(point + course):
