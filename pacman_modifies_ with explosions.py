@@ -157,8 +157,11 @@ def draw_lives():
 #[KL]: function that resets the game, so that the user doesn't have to restart it on their own every time 
 def reset():
     # [BJ]used to delay spawn time of drink. powered_up = False makes it so it does not spawn at the start of the game
-    global powered_up
+    global powered_up, drink_available
     powered_up = False
+    drink_available = False
+
+    schedule_drink()
     
     state['score'] = 0
     tiles[:] = start_tiles
@@ -370,6 +373,7 @@ drink_y = 0
 # [BJ] powered_up initially false so pacman does not have powerup on spawn
 drink_available = False
 powered_up = False
+drink_timer = 0
 
 # [BJ] function for drink spawn
 def spawn_drink():
@@ -402,8 +406,25 @@ def spawn_drink():
     drink.showturtle()
     print(drink.getscreen().getcanvas())
     update()
+
+
+def schedule_drink():
+     """delays drink spawn and resets timer after each loss of a life"""
+    global drink_timer 
+    drink_timer += 1
+    version = drink_timer
+    ontimer(lambda: spawn_drink_if_current(version), 50000)
+# [BJ] drink_timer += 1 increases and makes it the newst timer
+# [BJ] version = drink_timer saves the current timer version 
+# [BJ] ontimer will trigger if current timer hits 50 seconds and will run spawn_drink_if_current(version)
+
+def spawn_drink_if_current(version):
+    if version == drink_timer and not state['game_over']:
+        spawn_drink()
+# [BJ] if game not over by the 50s mark, and if newest timer version, spawn drink
     
-    
+
+
 def change(x, y):
     """Change pacman aim if valid."""
     # valid checks for walls in the game terrain.
@@ -528,6 +549,6 @@ onkey(lambda: change(-5, 0), 'Left')
 onkey(lambda: change(0, 5), 'Up')
 onkey(lambda: change(0, -5), 'Down')
 show_instructions()
-ontimer(spawn_drink, 30000)
+schedule_drink()
 done()
 
