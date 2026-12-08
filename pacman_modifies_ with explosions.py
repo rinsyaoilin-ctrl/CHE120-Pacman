@@ -149,24 +149,27 @@ def draw_lives():
 # .goto moves to the position in the brackets
 # .write displays the number of current lives you have along with the word lives
 
-
+#[KL]: function that resets the game, so that the user doesn't have to restart it on their own every time 
 def reset():
-    
     state['score'] = 0
     tiles[:] = start_tiles
     pacman.x, pacman.y = start_pacman
     aim.x, aim.y = 5, 0
-#add comments
+#
+#
+#
     for i in range(len(ghosts)):
         point = ghosts[i][0]
         course = ghosts[i][1]
         start = start_ghosts[i]
-
+#
+#
         point.x = start[0]
         point.y = start[1]
         course.x = start[2]
         course.y = start[3]
-
+#
+#
     path.clear()
     world()
     writer.clear()
@@ -247,12 +250,10 @@ def move():
     ontimer(move, 100)
 
 
-
+#[KL]: 
 def explode(frame_number=0):
-    # erases the previous frame
     clear()
 
-    # Redraw the geese where they stopped, the same way move() draws them.
     for point, course in ghosts:
         up()
         goto(point.x + 10, point.y + 10)
@@ -260,41 +261,36 @@ def explode(frame_number=0):
         dot(20, "red")
         stamp()
 
-    # Show the student for the first 3 frames so the fireball grows over him.
     if frame_number < 3:
         goto(pacman.x + 10, pacman.y + 10)
         shape("student1.gif")
         stamp()
 
-    # Center of the student's tile, where the blast happens.
     cx = pacman.x + 10
     cy = pacman.y + 10
 
-    # The fireball grows during the first half of the animation, then shrinks.
+
     size = 20 + 8 * min(frame_number, explosion_frames - frame_number)
 
-    # Layered dots: orange outside, yellow inside, white-hot core at the start.
     goto(cx, cy)
     dot(size, 'orange')
     dot(size * 0.6, 'yellow')
     if frame_number < 5:
         dot(size * 0.3, 'white')
 
-    # Sparks fly outward in a ring and get smaller as they go.
+
     distance = 10 + frame_number * 7
     spark_size = max(2, 8 - frame_number // 2)
     for i in range(sparks):
         angle = 2 * pi * i / sparks
         goto(cx + cos(angle) * distance, cy + sin(angle) * distance)
-        dot(spark_size, '#ffd700')
+        dot(spark_size, 'gold')
 
     update()
 
     if frame_number < explosion_frames:
-        # Show the next frame in 50 ms.
         ontimer(lambda: explode(frame_number + 1), 80)
     else:
-        # The explosion is over: now the student loses a life.
         state['lives'] -= 1
         draw_lives()
 
