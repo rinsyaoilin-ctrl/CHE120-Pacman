@@ -241,6 +241,7 @@ def move():
             draw_lives()
 
             if state['lives'] > 0:
+                ontimer(move, 100)
                 reset()
             else:
                 show_game_over()
