@@ -16,23 +16,28 @@ from PIL import Image
 
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-# Convert both goose sprites into GIFs for Turtle animation
+# [BJ] Convert both goose sprites into GIFs for Turtle animation
 for i, filename in enumerate(("goose.png", "goose 2.png"), start=1):
     img = Image.open(filename)
     img = img.resize((32, 32), Image.Resampling.NEAREST)
     img.save(f"goose{i}.gif")
 
-# adds in sprite for pacman
+# [BJ] adds in sprite for pacman
 img = Image.open("student1.png")
 img = img.resize((42, 42), Image.Resampling.NEAREST)
 img.save("student1.gif")
 
-# Register both goose animation frames and student sprite with Turtle
+# [BJ] adds in sprite for energy drink
+img = Image.open("energy_drink.png")
+img = img.resize((42,42), Image.Resampling.NEAREST)
+img.save("energy_drink.gif")
+
+# [BJ] Register both goose animation frames and student sprite with Turtle (and now energy drink)
 screen = Screen()
 screen.register_shape("goose1.gif")
 screen.register_shape("goose2.gif")
 screen.register_shape("student1.gif")
-
+screen.register_shape("energy_drink.gif")
 
 
 state = {'score': 0, 'lives':3, 'game_over': False} #[RT] Stores the score and remaining lives
@@ -151,6 +156,10 @@ def draw_lives():
 
 #[KL]: function that resets the game, so that the user doesn't have to restart it on their own every time 
 def reset():
+    # [BJ]used to delay spawn time of drink. powered_up = False makes it so it does not spawn at the start of the game
+    global powered_up
+    powered_up = False
+    
     state['score'] = 0
     tiles[:] = start_tiles
     pacman.x, pacman.y = start_pacman
@@ -176,17 +185,17 @@ def reset():
     writer.write(state['score'])
     move()
     
-# Controls the goose animation frames
+# [BJ] Controls the goose animation frames
 frame = 1
-# Counts game updates to control flap speed
+# [BJ] Counts game updates to control flap speed
 flap_counter = 0
 
 
 def move():
     """Move pacman and all ghosts."""
-    global frame, flap_counter
+    global frame, flap_counter, drink_available, powered_up
     flap_counter += 1
-    # Switch between wings-up and wings-down every 600 ms
+    # [BJ] Switch between wings-up and wings-down every 600 ms
     if flap_counter >= 6:
         frame = 3 - frame
         flap_counter = 0
@@ -215,6 +224,12 @@ def move():
     shape("student1.gif")
     stamp()
 
+    # [BJ] displays the drink sprite when spawned, and at the spawn coordinates
+    if drink_available:
+        goto(drink_x, drink_y)
+        shape("energy_drink.gif")
+        stamp()
+
     for point, course in ghosts:
         if valid(point + course):
             point.move(course)
@@ -231,18 +246,30 @@ def move():
 
         up()
         goto(point.x + 10, point.y + 10)
-          # Display the current goose animation frame
+          # [BJ] Display the current goose animation frame
         shape("goose1.gif" if frame == 1 else "goose2.gif")
-        dot(20, "red")
         stamp()
 
     update()
 
+    # [BJ] if drink has been spawned and pacman gets close to the drink, makes drink dissapear and gives pacman the powerup
+    if drink_available and abs(pacman - vector(drink_x, drink_y)) < 20:
+        drink_available = False
+        powered_up = True
 
-    for point, course in ghosts:
+
+    # [BJ] if not powered_up tells us if the pacman has not touched the drink yet it will continue with its old code and lose a liife
+    # [BJ] else: tells us that if it is powered_up it will beat the ghosts. ghosts.pop(i) removes the ghost based on its index number
+    # [BJ] state['score'] += 40 means that if you beat a ghost your score increases by 40 points
+    for i, (point, course) in enumerate(ghosts):
         if abs(pacman - point) < 20:
-           explode()
-           return
+            if not powered_up
+            explode()
+            return
+        else:
+            ghosts.pop(i)
+            state['score'] += 40
+
 # [RT]: the 'for' line goes through each ghost 
 #if the ghost touches pacman then it decreases a life by one unit and then updates and redraws the lives remaining 
 # 'if state['lives'] line checks if the lives are greater than 0 meaning if there are any lives still remaining, and resets the game
@@ -327,7 +354,54 @@ def show_game_over():
 
     update()
     
-  
+# [BJ] putting drink in the game. code was bugging out so CGPT helped debug the code and allow the drink to be spawned properly
+# [BJ] drink=Turtle() puts it into the turtle library
+# [BJ] .penup and .hideturtle keeps the game clean by preventing lines when turtle moves, and hiding turtle cursor
+drink=Turtle()
+drink.shape("energy_drink.gif")
+drink.penup()    
+drink.hideturtle()
+
+#[BJ] coordinate variables for drink
+drink_x = 0
+drink_y = 0
+
+# [BJ] drink_available initially false to stop it from spawning at the start
+# [BJ] powered_up initially false so pacman does not have powerup on spawn
+drink_available = False
+powered_up = False
+
+# [BJ] function for drink spawn
+def spawn_drink():
+    """spawns energy drink for pacman to consume to beat the ghosts for extra score points"""
+    # global allows the function to access variables outside of it
+    global drink_x, drink_y, drink_available
+    
+    # [BJ] lets you call randint()
+    
+    # [BJ] randint chooses a random number from the range given. 
+    # [BJ] * 20 + 10 is for placement based on pixels. each "square" or tile is 20 pixels long and so +10 centers the sprite
+    # [BJ] the originla offset function used to dettermin if the tile is a wall or not. if wall then will not spawn the drink and will choose another tile
+    from random import randint
+    x = randint(-10,9) * 20 + 10
+    y = randint(-10, 9) * 20 + 10
+    index = offset(vector(x, y))
+    while tiles[index]!=1 :
+        x = randint(-10,9) * 20 + 10
+        y = randint(-10, 9) * 20 + 10
+        index = offset(vector(x,y))
+
+    # [BJ] variablees for drink coordinates and for spawn
+    drink_x = x
+    drink_y = y
+    drink_available = True
+
+
+    # [BJ] actually makees the drink appear on the screen
+    drink.goto(x, y)
+    drink.showturtle()
+    print(drink.getscreen().getcanvas())
+    update()
     
     
 def change(x, y):
@@ -454,5 +528,6 @@ onkey(lambda: change(-5, 0), 'Left')
 onkey(lambda: change(0, 5), 'Up')
 onkey(lambda: change(0, -5), 'Down')
 show_instructions()
+ontimer(spawn_drink, 30000)
 done()
 
