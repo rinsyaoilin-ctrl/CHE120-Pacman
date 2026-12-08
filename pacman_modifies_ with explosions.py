@@ -409,7 +409,7 @@ def spawn_drink():
 
 
 def schedule_drink():
-     """delays drink spawn and resets timer after each loss of a life"""
+    """delays drink spawn and resets timer after each loss of a life"""
     global drink_timer 
     drink_timer += 1
     version = drink_timer
