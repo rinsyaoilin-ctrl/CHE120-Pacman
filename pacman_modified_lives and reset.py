@@ -126,10 +126,10 @@ def draw_lives():
     lives_writer.goto(-190, 195)
     lives_writer.write('Lives: ' + str(state['lives']))
 #[RT]: this function draws the lives on the top left of the screen
-# .clear() clears the old text for lives
-# .up lifts the pen up 
-# .goto moves to the position in the brackets
-# .write displays the number of current lives you have along with the word lives
+# [RT]: .clear() clears the old text for lives
+# [RT]: .up lifts the pen up 
+# [RT]: .goto moves to the position in the brackets
+# [RT].write displays the number of current lives you have along with the word lives
 
 
 def reset():
