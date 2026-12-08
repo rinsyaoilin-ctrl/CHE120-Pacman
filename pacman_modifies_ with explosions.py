@@ -157,7 +157,6 @@ def reset():
     aim.x, aim.y = 5, 0
 #
 #
-#
     for i in range(len(ghosts)):
         point = ghosts[i][0]
         course = ghosts[i][1]
