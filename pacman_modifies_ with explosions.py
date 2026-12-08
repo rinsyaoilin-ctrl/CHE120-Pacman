@@ -263,12 +263,12 @@ def move():
     # [BJ] state['score'] += 40 means that if you beat a ghost your score increases by 40 points
     for i, (point, course) in enumerate(ghosts):
         if abs(pacman - point) < 20:
-            if not powered_up
-            explode()
-            return
-        else:
-            ghosts.pop(i)
-            state['score'] += 40
+            if not powered_up:
+                explode()
+                return
+            else:
+                ghosts.pop(i)
+                state['score'] += 40
 
 # [RT]: the 'for' line goes through each ghost 
 #if the ghost touches pacman then it decreases a life by one unit and then updates and redraws the lives remaining 
