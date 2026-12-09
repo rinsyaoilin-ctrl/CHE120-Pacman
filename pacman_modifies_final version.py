@@ -570,7 +570,7 @@ def start_game():
     listen()
     move()
 
-# predefined functions in turtle.
+# [BJ] predefined functions in turtle.
 setup(420, 420, 370, 0)
 hideturtle()
 tracer(False)
@@ -578,7 +578,7 @@ writer.goto(160, 160)
 writer.color('white')
 writer.write(state['score'])
 listen()
-# onkey givees a key with its function
+# [BJ] onkey givees a key with its function
 # lambda prevents change() from executing immediately.
 # Associates the change with the arrow keys.
 # Will execute if corresponding keys are pressed.
