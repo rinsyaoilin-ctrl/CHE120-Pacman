@@ -15,7 +15,7 @@ Click Code → Download ZIP on this repository, then extract the download folder
 - freegames
 - Pillow
 
-Install the additional packages:
+Install the additional packages:\n
 python3 -m pip install freegames Pillow
 
 On Windows, use python instead of python3 if needed.
