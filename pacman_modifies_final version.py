@@ -45,7 +45,7 @@ screen.register_shape("energy_drink.gif")
 
 winning_score = 200 # [RT] this is the amount of points to win 
 
-state = {'score': 0, 'lives':3, 'game_over': False} #[RT] Stores the score and remaining lives
+state = {'score': 0, 'lives':3, 'game_over': False} #[RT] Stores the score and remaining lives, and has gameover screen to false
 path = Turtle(visible=False)
 writer = Turtle(visible=False)
 lives_writer = Turtle(visible=False)  #[RT]displays lives
