@@ -25,10 +25,10 @@ The final combined file is:
 pacman_modifies_final version.py
 
 Keep these images in the same folder as that file:
-goose.png
-goose 2.png
-student1.png
-energy_drink.png
+- goose.png
+- goose 2.png
+- student1.png
+- energy_drink.png
 
 From that folder, run:
 python3 "pacman_modifies_final version.py"
