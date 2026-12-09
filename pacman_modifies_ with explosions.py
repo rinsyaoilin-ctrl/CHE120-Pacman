@@ -365,7 +365,6 @@ def explode(frame_number=0):
 
 
 
-
 def show_game_over():
     """Display Game Over and the final score."""
     # [JL] Set the game-over flag to True. The move() function checks this flag and returns without moving characters or scheduling another movement step.
