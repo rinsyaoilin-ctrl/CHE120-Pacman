@@ -1,1 +1,1 @@
-# CHE120-Pacman
+# Campus Goose Chase - CHE 120
