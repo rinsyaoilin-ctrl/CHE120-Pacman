@@ -39,6 +39,7 @@ screen.register_shape("goose2.gif")
 screen.register_shape("student1.gif")
 screen.register_shape("energy_drink.gif")
 
+winning_score = 200 # [RT] this is the amount of points to win 
 
 state = {'score': 0, 'lives':3, 'game_over': False} #[RT] Stores the score and remaining lives
 path = Turtle(visible=False)
@@ -140,6 +141,35 @@ def world():
                 path.up()
                 path.goto(x + 10, y + 10)
                 path.dot(2, 'black')
+
+
+
+def win():
+    state['game_over'] = True 
+    clear()
+    path.clear()
+    writer.clear()
+    lives_writer.clear()
+    writer.up()
+    writer.color('gold')
+    writer.goto(0,60)
+    writer.write('YOU WIN!' , align='center', font=('Arial', 30, 'bold'))
+    
+    writer.color()
+    writer.goto(0,10)
+    writer.write('You managed to outsmart the campus geese!', align='center', font=('Arial', 12, 'normal'))
+    
+    writer.goto(0, -30)
+    writer.write(f"Final score: {state['score']}", align='center', font=('Arial', 18, 'normal'))
+    drink.hideturtle()
+    update()
+    
+# [RT]: this funciton clears the geese and student, path, and the old score, and the text for lives 
+#this makes it os that the win screen is only visible 
+#writer up lifts the pen so there are no lines drawn in unwated places
+# we coloured the text gold with writer colour 
+# writer go to sets up the position of the textthen writes the words You win, with center alignment and text sizings
+# writer also writes the final score and printing the score the user had, with center alignment and text sizings
 
 def draw_lives():
     
@@ -276,6 +306,11 @@ def move():
 # [RT]: the 'for' line goes through each ghost 
 #if the ghost touches pacman then it decreases a life by one unit and then updates and redraws the lives remaining 
 # 'if state['lives'] line checks if the lives are greater than 0 meaning if there are any lives still remaining, and resets the game
+# for the if state['score'], when you reach 200 points, the screen will display the winning screen and stop movement    
+    if state['score'] >= winning_score:
+        win()
+        return
+    
     ontimer(move, 100)
 
 
@@ -551,4 +586,3 @@ onkey(lambda: change(0, -5), 'Down')
 show_instructions()
 schedule_drink()
 done()
-
