@@ -398,7 +398,7 @@ def show_game_over():
         align='center',
         font=('Arial', 18, 'normal')
     )
-
+    drink.hideturtle()
     update()
     
 # [BJ] putting drink in the game. code was bugging out so CGPT helped debug the code and allow the drink to be spawned properly
