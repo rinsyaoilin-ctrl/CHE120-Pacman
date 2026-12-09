@@ -23,6 +23,7 @@ On Windows, use python instead of python3 if needed.
 
 # Run the Game
 The final combined file is:
+
 pacman_modifies_final version.py
 
 Keep these images in the same folder as that file:
@@ -32,6 +33,7 @@ Keep these images in the same folder as that file:
 - energy_drink.png
 
 From that folder, run:
+
 python3 "pacman_modifies_final version.py"
 
 The program creates GIF versions of these images automatically. You can also open the final Python file in Spyder and run it using an environment with the required packages installed.
@@ -83,6 +85,6 @@ Based on Pacman from Free Python Games, by Grant Jenks and contributors.
 - https://grantjenks.com/docs/freegames/pacman.html
 - https://github.com/grantjenks/free-python-games
 
-Artwork Credits: 
+Artwork Credits: All images were drawn by Brayden Jia [braydenjia]
 
 Created as a group project for CHE 120
