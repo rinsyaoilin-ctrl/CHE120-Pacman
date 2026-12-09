@@ -1,3 +1,7 @@
+# [BJ] Brayden Jia
+# [JL] Joy Lin
+# [KL] Kira Lyakh
+# [RT] Ryan Tredanio
 """Pacman, classic arcade game.
 
 Exercises
