@@ -368,12 +368,17 @@ def explode(frame_number=0):
 
 def show_game_over():
     """Display Game Over and the final score."""
-    # Clear the characters, maze, and previous score.
+    # [JL] Set the game-over flag to True. The move() function checks this flag and returns without moving characters or scheduling another movement step.
     state['game_over'] = True
+    # Clear the default turtle's drawings, which include the student and goose stamps.
     clear()
+    # Remove the maze and pebbles drawn by path.
+    # Each turtle has its own drawings, so clear() above does not remove drawings made by path or writer.
     path.clear()
+    # Remove the previous score text before writing the game-over message. This does not change state['score'].
     writer.clear()
-
+    
+    # Let the turtle write the GAME OVER message.
     writer.up()
     writer.color('white')
     writer.goto(0, 40)
@@ -384,6 +389,7 @@ def show_game_over():
     )
 
     writer.goto(0, -20)
+    # The f-string inserts the current score from the state dictionary into the message.
     writer.write(
         f"Final score: {state['score']}",
         align='center',
@@ -499,12 +505,12 @@ def show_instructions():
     'Follow grey paths; avoid green walls.',
     'Collect pebbles: 1 point each.',
     'Normally, you must avoid the geese.',
-    'Eat special fruit to catch geese!',
+    'Eat energy drink to catch geese!',
     'Each goose caught earns 40 points.',
-    'Fruit appears at random maze locations.',
+    'Energy drink appears at random maze locations.',
     'Reach 200 points to win!',
     'You have 3 lives and no time limit.',
-    'Without fruit power, a goose costs 1 life.',
+    'Without power-up, a goose costs 1 life.',
     'Lose all 3 lives and the game ends.',
     'Close the window to exit.'
     ]
